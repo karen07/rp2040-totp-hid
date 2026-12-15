@@ -43,6 +43,7 @@ jobs:
           test -s build/release/rp2040_totp_hid.uf2
           mkdir -p dist
           cp build/release/rp2040_totp_hid.uf2 dist/
+          cp rp2040-webhid-launcher.html dist/
           (
             cd dist
             sha256sum rp2040_totp_hid.uf2 > rp2040_totp_hid.uf2.sha256
@@ -83,4 +84,5 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" \
             dist/rp2040_totp_hid.uf2 \
             dist/rp2040_totp_hid.uf2.sha256 \
+            dist/rp2040-webhid-launcher.html \
             --clobber
